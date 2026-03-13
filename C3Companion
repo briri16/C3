@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>C3 Companion — Story Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #C8102E;
+    --red-light: #f5e6e9;
+    --red-mid: #e8b0ba;
+    --ink: #1a1a1a;
+    --ink-mid: #444;
+    --ink-light: #888;
+    --surface: #fafaf8;
+    --white: #ffffff;
+    --border: #e2e0da;
+    --border-focus: #C8102E;
+    --radius: 6px;
+    --radius-lg: 10px;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .header-badge {
+    background: var(--red);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .header-sub {
+    font-size: 13px;
+    color: var(--ink-light);
+    margin-left: auto;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  .intro { margin-bottom: 2.5rem; }
+  .intro p { font-size: 14px; color: var(--ink-mid); line-height: 1.7; }
+
+  .form-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .form-section:nth-child(1) { animation-delay: 0.05s; }
+  .form-section:nth-child(2) { animation-delay: 0.1s; }
+  .form-section:nth-child(3) { animation-delay: 0.15s; }
+  .form-section:nth-child(4) { animation-delay: 0.2s; }
+  .form-section:nth-child(5) { animation-delay: 0.25s; }
+  .form-section:nth-child(6) { animation-delay: 0.3s; }
+  .form-section:nth-child(7) { animation-delay: 0.35s; }
+  .form-section:nth-child(8) { animation-delay: 0.4s; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.85rem 1.25rem;
+    background: #fafaf8;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-name { font-size: 13px; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
+  .optional-tag { font-size: 11px; color: var(--ink-light); font-weight: 400; margin-left: 4px; }
+  .section-body { padding: 1rem 1.25rem; }
+  .field { margin-bottom: 0.75rem; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-bottom: 5px;
+    letter-spacing: 0.02em;
+  }
+
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    transition: border-color 0.15s;
+    line-height: 1.5;
+  }
+
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(200,16,46,0.08);
+  }
+
+  .field textarea { resize: vertical; min-height: 72px; }
+  .field input::placeholder, .field textarea::placeholder { color: #bbb; }
+
+  .chip-group { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  .chip {
+    padding: 5px 13px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--ink-mid);
+    transition: all 0.12s;
+    user-select: none;
+  }
+
+  .chip:hover { border-color: var(--red-mid); color: var(--red); }
+  .chip.active { background: var(--red-light); color: var(--red); border-color: var(--red-mid); font-weight: 500; }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 2rem;
+    animation: fadeUp 0.4s 0.45s ease both;
+  }
+
+  .btn {
+    padding: 11px 24px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .btn-primary { background: var(--red); color: white; border-color: var(--red); }
+  .btn-primary:hover { background: #a50d26; }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-secondary { background: var(--white); color: var(--ink-mid); border-color: var(--border); }
+  .btn-secondary:hover { background: var(--surface); }
+
+  .output-wrap { margin-top: 2rem; display: none; animation: fadeUp 0.3s ease both; }
+  .output-wrap.visible { display: block; }
+
+  .output-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+
+  .output-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  .output-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink);
+    white-space: pre-wrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .copy-row { display: flex; gap: 10px; margin-top: 1rem; }
+  .copy-success { font-size: 13px; color: #2e7d4f; align-self: center; display: none; }
+  .copy-success.visible { display: block; }
+
+  .divider-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-light);
+    margin: 1.5rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="header-badge">C3 Companion</span>
+  <span class="header-title">Story Brief</span>
+  <span class="header-sub">Fill out, copy, paste into C3 Companion</span>
+</div>
+
+<div class="page">
+
+  <div class="intro">
+    <p>Answer as many fields as you can — skip anything that doesn't apply. When you're done, hit <strong>Generate prompt</strong> and paste the result straight into C3 Companion.</p>
+  </div>
+
+  <div class="form-section">
+    <div class="section-label">
+      <div class="section-num">1</div>
+      <div class="section-name">Channel</div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>Select all that apply</label>
+        <div class="chip-group" id="channel-chips">
+          <div class="chip" data-val="Newsroom">Newsroom</div>
+          <div class="chip" data-val="LinkedIn">LinkedIn</div>
+          <div class="chip" data-val="Internal comms">Internal comms</div>
+          <div class="chip" data-val="Email">Email</div>
+          <div class="chip" data-val="Blog">Blog</div>
+          <div class="chip" data-val="Press release">Press release</div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:0.75rem;">
+        <label>Other channel</label>
+        <input type="text" id="channel-other" placeholder="e.g. Intranet, Twitter/X, etc." />
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="section-label">
+      <div class="section-num">2</div>
+      <div class="section-name">Hook</div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>What's the story about in one sentence?</label>
+        <input type="text" id="hook" placeholder="e.g. FDA clears the Medtronic Hugo™ RAS system for urologic procedures" />
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="section-label">
+      <div class="section-num">3</div>
+      <div class="section-name">Goal / desired action</div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>What do you want the audience to do or feel after reading?</label>
+        <input type="text" id="goal" placeholder="e.g. Understand the patient benefit of robotic surgery; click through to learn more about Hugo" />
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="section-label">
+      <div class="section-num">4</div>
+      <div class="section-name">Tone</div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>How should this piece feel?</label>
+        <div class="chip-group" id="tone-chips">
+          <div class="chip" data-val="Warm and human">Warm and human</div>
+          <div class="chip" data-val="Authoritative and credible">Authoritative and credible</div>
+          <div class="chip" data-val="Inspiring and forward-looking">Inspiring and forward-looking</div>
+          <div class="chip" data-val="Straightforward and informative">Straightforward and informative</div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:0.75rem;">
+        <label>Additional tone notes</label>
+        <input type="text" id="tone-notes" placeholder="e.g. Avoid overly technical language; lead with the patient experience" />
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="section-label">
+      <div class="section-num">5</div>
+      <div class="section-name">Context / background</div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>What does the writer need to know to tell this story well?</label>
+        <textarea id="context" placeholder="e.g. Hugo™ RAS is Medtronic's first soft-tissue robot. At time of patient's surgery it was still in clinical trials. ~90% of surgeries worldwide still done without robotics."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="section-label">
+      <div class="section-num">6</div>
+      <div class="section-name">People mentioned <span class="optional-tag">optional</span></div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>Name, title, and what they should speak to (one per line)</label>
+        <textarea id="people" placeholder="e.g. Dr. James Porter, CMO Robotic Surgical Technologies — how the system works, clinical benefits, future of surgery&#10;Rajit Kamal, VP/GM Robotic Surgical Technologies — market vision&#10;James Choate-Deeds, patient — personal experience and recovery"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="section-label">
+      <div class="section-num">7</div>
+      <div class="section-name">Quotes with attribution <span class="optional-tag">optional</span></div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>Paste any approved quotes here</label>
+        <textarea id="quotes" placeholder='e.g. "All of these things are designed to enable surgeons to deliver the best possible care." — Dr. James Porter'></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="section-label">
+      <div class="section-num">8</div>
+      <div class="section-name">Product or program details <span class="optional-tag">optional</span></div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>Key features, facts, data points, or next steps</label>
+        <textarea id="product" placeholder="e.g. Four modular robotic arms, 3D imaging, open surgeon workstation. FDA-cleared for urology. Pursuing additional U.S. indications: general surgery and gynecology. Available in 30+ countries."></textarea>
+      </div>
+      <div class="field">
+        <label>Legal / compliance notes</label>
+        <input type="text" id="legal" placeholder="e.g. Include ISI at end; do not make efficacy claims" />
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="generatePrompt()">Generate prompt</button>
+    <button class="btn btn-secondary" onclick="clearAll()">Clear all</button>
+  </div>
+
+  <div class="output-wrap" id="output-wrap">
+    <div class="output-header">
+      <div class="output-title">Your prompt — ready to paste into C3 Companion</div>
+    </div>
+    <div class="output-box" id="output-box"></div>
+    <div class="copy-row">
+      <button class="btn btn-primary" onclick="copyPrompt()">Copy prompt</button>
+      <span class="copy-success" id="copy-success">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <div class="divider-hint">
+    Paste your completed prompt directly into C3 Companion to generate your first draft.
+  </div>
+
+</div>
+
+<script>
+  function initChips(groupId, multiSelect) {
+    document.querySelectorAll('#' + groupId + ' .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (!multiSelect) {
+          document.querySelectorAll('#' + groupId + ' .chip').forEach(c => c.classList.remove('active'));
+        }
+        chip.classList.toggle('active');
+      });
+    });
+  }
+
+  initChips('channel-chips', true);
+  initChips('tone-chips', true);
+
+  function getChips(groupId) {
+    return Array.from(document.querySelectorAll('#' + groupId + ' .chip.active')).map(c => c.dataset.val).join(', ');
+  }
+
+  function v(id) { return document.getElementById(id).value.trim(); }
+
+  function generatePrompt() {
+    const channel = [getChips('channel-chips'), v('channel-other')].filter(Boolean).join(', ');
+    const hook = v('hook');
+    const goal = v('goal');
+    const tone = [getChips('tone-chips'), v('tone-notes')].filter(Boolean).join('. ');
+    const context = v('context');
+    const people = v('people');
+    const quotes = v('quotes');
+    const product = v('product');
+    const legal = v('legal');
+
+    if (!hook && !channel) {
+      alert('Please fill in at least the hook or channel before generating.');
+      return;
+    }
+
+    let lines = [];
+    lines.push('Please write a Newsroom story using the brief below.\n');
+    if (channel) lines.push('Channel: ' + channel);
+    if (hook) lines.push('\nHook (what\'s the story about in one sentence):\n' + hook);
+    if (goal) lines.push('\nGoal / desired action you\'d like the audience to take:\n' + goal);
+    if (tone) lines.push('\nTone:\n' + tone);
+    if (context) lines.push('\nContext / background:\n' + context);
+    if (people) lines.push('\nPeople mentioned in the story with their titles, if applicable:\n' + people);
+    if (quotes) lines.push('\nQuotes with attribution:\n' + quotes);
+    if (product) lines.push('\nProduct or program details:\n' + product);
+    if (legal) lines.push('\nLegal / compliance notes:\n' + legal);
+    lines.push('\nStructure the draft so the human story leads, product or program detail supports it, and a forward-looking note closes it.');
+
+    document.getElementById('output-box').textContent = lines.join('\n').trim();
+    const wrap = document.getElementById('output-wrap');
+    wrap.classList.add('visible');
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function copyPrompt() {
+    const text = document.getElementById('output-box').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const el = document.getElementById('copy-success');
+      el.classList.add('visible');
+      setTimeout(() => el.classList.remove('visible'), 2500);
+    });
+  }
+
+  function clearAll() {
+    document.querySelectorAll('input, textarea').forEach(el => el.value = '');
+    document.querySelectorAll('.chip.active').forEach(c => c.classList.remove('active'));
+    document.getElementById('output-wrap').classList.remove('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
